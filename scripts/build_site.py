@@ -68,32 +68,10 @@ class Site:
         return (f'<a class="chip" style="--c:{c["color"]}" href="{root}tur/{c["slug"]}.html">'
                 f'<span aria-hidden="true">{c["emoji"]}</span> {escape(c["name"])}</a>')
 
-    def cover(self, p: dict, root: str, big: bool = False) -> str:
-        """Yalnızca gerçek bir fotoğraf varsa kapak gösterilir; yoksa hiç yer kaplamaz."""
-        img = p.get("image")
-        if not img:
-            return ""
-        src = img["src"] if big else img["thumb"]
-        # Fotoğraf yüklenemezse kapak alanı tamamen kaldırılır.
-        return (f'<div class="cover{" big" if big else ""}">'
-                f'<img src="{escape(src)}" alt="" loading="{"eager" if big else "lazy"}" decoding="async" '
-                f'referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>')
-
-    def credit(self, p: dict) -> str:
-        img = p.get("image")
-        if not img:
-            return ""
-        return (f'<figcaption class="credit">Temsili görsel: '
-                f'<a href="{escape(img["landing"])}" target="_blank" rel="noopener nofollow">'
-                f'{escape(img["title"][:80] or "Görsel")}</a> · {escape(img["creator"][:60])} · '
-                f'<a href="{escape(img["license_url"])}" target="_blank" rel="noopener nofollow">'
-                f'{escape(img["license"])}</a></figcaption>')
-
     def card(self, p: dict, root: str) -> str:
         href = f"{root}yazi/{p['id']}.html"
         return (f'<article class="post-card" data-cat="{p["category"]}">'
                 f'<a class="stretch" href="{href}" aria-label="{escape(p["title"])}"></a>'
-                f'{self.cover(p, root)}'
                 f'<div class="post-card-body">{self.chip(p, root)}'
                 f'<span class="post-emoji" aria-hidden="true">{escape(p.get("emoji") or "")}</span>'
                 f'<h2><a href="{href}">{escape(p["title"])}</a></h2>'
@@ -113,7 +91,7 @@ class Site:
         return f'<div class="feed" data-feed>{"".join(out)}</div>'
 
     def page(self, *, root: str, title: str, description: str, body: str, active: str = "",
-             canonical: str = "", extra_head: str = "", og_image: str = "") -> str:
+             canonical: str = "", extra_head: str = "") -> str:
         s = self.s
         full = f"{title} · {s['name']}" if title != s["name"] else f"{s['name']} · {s['tagline']}"
         act = ' class="active"'
@@ -122,7 +100,6 @@ class Site:
             f'<span aria-hidden="true">{c["emoji"]}</span> {escape(c["name"])}</a>'
             for c in self.cfg["categories"])
         canon = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
-        ogi = f'<meta property="og:image" content="{escape(og_image)}">' if og_image else ""
         return f"""<!DOCTYPE html>
 <html lang="{s['language']}">
 <head>
@@ -133,7 +110,6 @@ class Site:
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:site_name" content="{escape(s['name'])}">
-{ogi}
 <meta name="theme-color" content="#fbf4ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1713" media="(prefers-color-scheme: dark)">
 {canon}
@@ -216,8 +192,6 @@ class Site:
               "description": p["spot"], "datePublished": p["published"], "inLanguage": "tr",
               "publisher": {"@type": "Organization", "name": self.s["name"]},
               "isBasedOn": [s["url"] for s in p["sources"]]}
-        if p.get("image"):
-            ld["image"] = p["image"]["src"]
         body = f"""<article class="post wrap-narrow" style="--c:{c['color']}">
   <header class="post-head">
     {self.chip(p, root)}
@@ -225,7 +199,7 @@ class Site:
     <p class="post-spot">{escape(p['spot'])}</p>
     <div class="post-meta"><time datetime="{p['published']}">{fmt_date(p['published'])}</time><span>· {reading_min(p)} dk okuma</span></div>
   </header>
-  {f'<figure class="post-figure">{self.cover(p, root, big=True)}{self.credit(p)}</figure>' if p.get("image") else '<div class="post-divider" aria-hidden="true">' + escape(p.get("emoji") or "✦") + '</div>'}
+  <div class="post-divider" aria-hidden="true">{escape(p.get("emoji") or "✦")}</div>
   <div class="post-body">{paras}</div>
   <aside class="lesson"><h2><span aria-hidden="true">💡</span> Bu hikâyeden aklımızda kalan</h2><p>{escape(p.get('lesson', ''))}</p></aside>
   <div class="tags">{tags}</div>
@@ -242,7 +216,6 @@ class Site:
 <div class="wrap-narrow">{related_html}</div>"""
         return self.page(root=root, title=p["title"], description=p["spot"], body=body, active=p["category"],
                          canonical=self.abs_url(f"yazi/{p['id']}.html"),
-                         og_image=p["image"]["src"] if p.get("image") else "",
                          extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
 
     def about(self) -> str:
@@ -252,7 +225,6 @@ class Site:
 <div class="post-body">
 <p>Günde birkaç kez, bir yapay zekâ asistanı (Claude) dünyanın dört bir yanındaki güvenilir yayınlarda ilham verici, düşündüren ya da gülümseten gerçek hikâyeler arar. Seçtiği hikâyeyi kaynaklarından doğrular, ardından Türk okura uygun, sıcak bir dille kendi cümleleriyle yeniden yazar.</p>
 <p>Her yazının altında, bilgilerin alındığı orijinal kaynaklar listelenir. Hikâyenin tamamını ve orijinal fotoğraflarını oradan inceleyebilirsiniz.</p>
-<p>Yazılardaki görseller temsilidir. Hikâyedeki kişileri göstermezler ve herkesin özgürce kullanabileceği lisanslara sahip arşivlerden (Wikimedia Commons ve benzerleri) alınırlar. Fotoğrafçının adı ve lisansı her görselin altında yazar.</p>
 <p>Yapay zekâ özenli olsa da hata yapabilir. Bir yanlışlık görürseniz kaynağa göz atmanızı öneririz.</p>
 </div></article>"""
         return self.page(root="", title="Hakkında", description="Umut Defteri nasıl yazılıyor?", body=body)

@@ -13,7 +13,7 @@ GitHub Actions
 
 - **Yazar:** Bilgisayarınızdaki Claude uygulamasında, Claude Code'un zamanlanmış görevi. Her çalışma Pro kullanım limitinizden harcar.
 - **Yayın:** GitHub Pages, ücretsiz.
-- **Görseller:** Openverse arşivinden (Wikimedia Commons ve benzerleri) serbest lisanslı temsili görseller. Fotoğrafçı ve lisans her görselin altında yazar. Yabancı sitelerin telifli fotoğrafları kullanılmaz.
+- **Görseller:** Site fotoğrafsız, sade bir okuma düzeni kullanır; her yazıyı küçük bir emoji temsil eder.
 
 Zamanlanmış görevler yalnızca **bilgisayar açıkken ve Claude uygulaması çalışırken** yapılır. Uygulama kapalıyken zamanı gelen bir yazı, uygulama açılınca yazılır.
 
@@ -24,7 +24,7 @@ Zamanlanmış görevler yalnızca **bilgisayar açıkken ve Claude uygulaması �
 | `YAZAR.md` | Claude'un her yazıda izlediği talimat (üslup, araştırma kuralları) |
 | `config.json` | Site adı, sloganı, yazı türleri ve renkleri |
 | `data/posts.json` | Yayımlanmış tüm yazılar |
-| `scripts/add_post.py` | Taslağı denetler, görsel bulur, yazıyı ekler |
+| `scripts/add_post.py` | Taslağı denetler ve yazıyı ekler |
 | `scripts/build_site.py` | Siteyi `public/` klasörüne üretir |
 | `static/` | Tasarım (CSS), etkileşimler (JS), simge |
 | `.github/workflows/hikaye.yml` | GitHub'daki yayın işi |
@@ -39,6 +39,6 @@ Zamanlanmış görevler yalnızca **bilgisayar açıkken ve Claude uygulaması �
 ## Kendi bilgisayarınızda deneme
 
 ```
-python scripts/add_post.py gorsel "old bakery bread"   # ücretsiz görsel aramayı dener
+python scripts/add_post.py tur                          # bugünkü yazı türünü gösterir
 python scripts/build_site.py                            # siteyi public/ klasörüne üretir
 ```

@@ -26,7 +26,6 @@ Kurallar:
 - Spot 1-2 cümle olsun, okuru içeri çeksin.
 - 5-8 paragraf yaz, her biri 2-4 cümle.
 - `ders` alanı "Bu hikâyeden aklımızda kalan" kutusudur: 1-3 cümle, öğüt vermeyen, samimi bir dille.
-- `gorsel_arama`: Ücretsiz görsel arşivinde aranacak 2-4 İNGİLİZCE kelime. Hikâyedeki gerçek kişileri değil, atmosferi anlatan genel bir sahne seç (ör. "old bakery bread", "mountain trail sunrise"). İnsan yüzü içermeyen sahneleri tercih et.
 
 Taslağı `data/taslak.json` dosyasına UTF-8 olarak tam şu yapıda yaz:
 ```json
@@ -38,7 +37,6 @@ Taslağı `data/taslak.json` dosyasına UTF-8 olarak tam şu yapıda yaz:
   "kategori": "1. adımdaki tür kodu (ör. gulumseten)",
   "etiketler": ["…", "…", "…"],
   "emoji": "😄",
-  "gorsel_arama": "…",
   "kaynaklar": [{"ad": "Yayın adı", "url": "https://… (gerçekten açıp okuduğun adres)"}]
 }
 ```

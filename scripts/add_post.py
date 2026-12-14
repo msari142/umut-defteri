@@ -1,8 +1,7 @@
 """Umut Defteri yardımcı betiği. Claude Code, YAZAR.md talimatını izlerken bunu kullanır.
 
     python scripts/add_post.py tur                    # bugünkü yazı türünü ve son yazıları gösterir
-    python scripts/add_post.py ekle data/taslak.json  # taslağı denetler, görsel bulur, yayına ekler
-    python scripts/add_post.py gorsel "old bakery"    # yalnızca ücretsiz görsel aramayı dener
+    python scripts/add_post.py ekle data/taslak.json  # taslağı denetler ve yayına ekler
 
 Yalnızca Python standart kütüphanesini kullanır.
 """
@@ -12,15 +11,12 @@ import json
 import random
 import re
 import sys
-import urllib.parse
-import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_FILE = ROOT / "data" / "posts.json"
-USER_AGENT = "UmutDefteriBot/1.0 (+static blog; image search)"
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -49,68 +45,6 @@ def slugify(text: str, limit: int = 60) -> str:
     return s[:limit].rstrip("-") or "yazi"
 
 
-# ---------------------------------------------------------------- görsel
-LICENSE_URLS = {
-    "cc0": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "pdm": "https://creativecommons.org/publicdomain/mark/1.0/",
-}
-
-
-def sized_url(url: str, width: int) -> str:
-    """Wikimedia görsellerinin dev orijinali yerine küçültülmüş sürümünü kullan."""
-    m = re.match(r"https://upload\.wikimedia\.org/wikipedia/commons/(\w)/(\w\w)/([^/]+)$", url)
-    if m:
-        a, b, name = m.groups()
-        return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{a}/{b}/{name}/{width}px-{name}"
-    return url
-
-
-def find_image(query: str) -> dict | None:
-    """Openverse'te ticari kullanıma izin veren (CC0, CC BY, CC BY-SA, kamu malı) görsel ara."""
-    params = urllib.parse.urlencode({
-        "q": query, "license_type": "commercial", "page_size": 20,
-        "aspect_ratio": "wide", "size": "large", "mature": "false",
-    })
-    req = urllib.request.Request(f"https://api.openverse.org/v1/images/?{params}",
-                                 headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            results = json.loads(resp.read())["results"]
-    except Exception as e:
-        print(f"  ! Görsel araması başarısız: {type(e).__name__}: {e}")
-        return None
-    words = [w for w in re.findall(r"[a-z]+", query.lower()) if len(w) > 2]
-
-    def relevance(r: dict) -> int:
-        text = " ".join([r.get("title") or ""] + [t.get("name", "") for t in r.get("tags") or []]).lower()
-        return sum(1 for w in words if w in text)
-
-    candidates = []
-    for r in results:
-        w, h = r.get("width") or 0, r.get("height") or 0
-        if w < 1000 or not h or not (1.25 <= w / h <= 2.2):
-            continue
-        if r.get("license") not in ("cc0", "pdm", "by", "by-sa"):
-            continue
-        score = relevance(r)
-        if score * 2 >= len(words):  # arama kelimelerinin en az yarısı başlık/etiketlerde geçsin
-            candidates.append((score, r))
-    if not candidates:
-        return None
-    r = max(candidates, key=lambda x: x[0])[1]
-    lic, ver = r["license"], r.get("license_version") or ""
-    return {
-        # Wikimedia, orijinalinden büyük küçük resim üretmez; genişliği sınırla.
-        "src": sized_url(r["url"], min(1600, r["width"] - 1)),
-        "thumb": sized_url(r["url"], 800),
-        "title": r.get("title") or "",
-        "creator": r.get("creator") or "Bilinmiyor",
-        "license": ("Kamu malı" if lic in ("cc0", "pdm") else f"CC {lic.upper()} {ver}").strip(),
-        "license_url": LICENSE_URLS.get(lic, f"https://creativecommons.org/licenses/{lic}/{ver}/"),
-        "landing": r.get("foreign_landing_url") or r["url"],
-    }
-
-
 # ---------------------------------------------------------------- komutlar
 def cmd_tur() -> int:
     """Son yazılarda en az kullanılan türü seçer ve tekrar etmemek için son yazıları listeler."""
@@ -129,7 +63,7 @@ def cmd_tur() -> int:
 
 
 REQUIRED = {"baslik": str, "spot": str, "paragraflar": list, "ders": str, "kategori": str,
-            "etiketler": list, "emoji": str, "gorsel_arama": str, "kaynaklar": list}
+            "etiketler": list, "emoji": str, "kaynaklar": list}
 
 
 def cmd_ekle(draft_path: str) -> int:
@@ -166,9 +100,6 @@ def cmd_ekle(draft_path: str) -> int:
         print("HATA: Bu kaynak daha önce kullanılmış; başka bir hikâye seçin.")
         return 1
 
-    image = find_image(d["gorsel_arama"])
-    print(f"Görsel: {image['landing'] if image else 'bulunamadı, renkli çizim kullanılacak'}")
-
     now = datetime.now(timezone.utc)
     post = {
         "id": f"{now:%Y%m%d-%H%M}-{slugify(d['baslik'])}",
@@ -179,7 +110,6 @@ def cmd_ekle(draft_path: str) -> int:
         "category": d["kategori"],
         "tags": [t.strip().lower() for t in d["etiketler"] if t.strip()][:5],
         "emoji": d["emoji"].strip()[:4] or "✨",
-        "image": image,
         "sources": [{"name": s["ad"].strip(), "url": s["url"].strip()} for s in d["kaynaklar"]],
         "published": now.isoformat(),
     }
@@ -197,9 +127,6 @@ def main() -> int:
         return cmd_tur()
     if args[:1] == ["ekle"] and len(args) == 2:
         return cmd_ekle(args[1])
-    if args[:1] == ["gorsel"] and len(args) == 2:
-        print(json.dumps(find_image(args[1]), ensure_ascii=False, indent=1))
-        return 0
     print(__doc__)
     return 2
 
