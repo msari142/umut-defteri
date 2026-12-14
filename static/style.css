@@ -121,20 +121,13 @@ main { padding-bottom: 72px; }
 }
 .chip:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
 
-/* kapak */
-.cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); }
+/* kapak (yalnızca gerçek fotoğraf varsa) */
+.cover { position: relative; aspect-ratio: 3 / 1; max-height: 230px; width: 100%; overflow: hidden; background: var(--bg-2); }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .post-card:hover .cover img { transform: scale(1.03); }
-.cover-art {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  background:
-    radial-gradient(circle at 25% 30%, rgba(255,255,255,.35), transparent 40%),
-    radial-gradient(circle at 80% 75%, color-mix(in srgb, var(--c) 60%, #fff 40%), transparent 55%),
-    linear-gradient(135deg, color-mix(in srgb, var(--c) 55%, #ffd9a8 45%), var(--c));
-}
-.cover-art span { font-size: 84px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.18)); }
-.cover.big { border-radius: var(--radius); aspect-ratio: 16 / 9; }
-.cover.big .cover-art span { font-size: 120px; }
+.cover.big { border-radius: var(--radius); aspect-ratio: 2 / 1; max-height: 360px; }
+.post-emoji { float: right; font-size: 22px; line-height: 1; margin-top: 2px; }
+.post-divider { text-align: center; font-size: 26px; margin: 22px 0 26px; letter-spacing: .4em; color: var(--accent); }
 
 /* yazı sayfası */
 .post { padding-top: 40px; }

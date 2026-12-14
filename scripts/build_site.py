@@ -69,17 +69,15 @@ class Site:
                 f'<span aria-hidden="true">{c["emoji"]}</span> {escape(c["name"])}</a>')
 
     def cover(self, p: dict, root: str, big: bool = False) -> str:
-        c = self.cat(p["category"])
+        """Yalnızca gerçek bir fotoğraf varsa kapak gösterilir; yoksa hiç yer kaplamaz."""
         img = p.get("image")
-        emoji = escape(p.get("emoji") or c["emoji"])
-        fallback = (f'<div class="cover-art" style="--c:{c["color"]}" aria-hidden="true">'
-                    f'<span>{emoji}</span></div>')
         if not img:
-            return f'<div class="cover{" big" if big else ""}">{fallback}</div>'
+            return ""
         src = img["src"] if big else img["thumb"]
-        return (f'<div class="cover{" big" if big else ""}">{fallback}'
+        # Fotoğraf yüklenemezse kapak alanı tamamen kaldırılır.
+        return (f'<div class="cover{" big" if big else ""}">'
                 f'<img src="{escape(src)}" alt="" loading="{"eager" if big else "lazy"}" decoding="async" '
-                f'referrerpolicy="no-referrer" onerror="this.remove()"></div>')
+                f'referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>')
 
     def credit(self, p: dict) -> str:
         img = p.get("image")
@@ -97,6 +95,7 @@ class Site:
                 f'<a class="stretch" href="{href}" aria-label="{escape(p["title"])}"></a>'
                 f'{self.cover(p, root)}'
                 f'<div class="post-card-body">{self.chip(p, root)}'
+                f'<span class="post-emoji" aria-hidden="true">{escape(p.get("emoji") or "")}</span>'
                 f'<h2><a href="{href}">{escape(p["title"])}</a></h2>'
                 f'<p>{escape(p["spot"])}</p>'
                 f'<div class="post-meta"><time datetime="{p["published"]}">{fmt_date(p["published"])}</time>'
@@ -226,7 +225,7 @@ class Site:
     <p class="post-spot">{escape(p['spot'])}</p>
     <div class="post-meta"><time datetime="{p['published']}">{fmt_date(p['published'])}</time><span>· {reading_min(p)} dk okuma</span></div>
   </header>
-  <figure class="post-figure">{self.cover(p, root, big=True)}{self.credit(p)}</figure>
+  {f'<figure class="post-figure">{self.cover(p, root, big=True)}{self.credit(p)}</figure>' if p.get("image") else '<div class="post-divider" aria-hidden="true">' + escape(p.get("emoji") or "✦") + '</div>'}
   <div class="post-body">{paras}</div>
   <aside class="lesson"><h2><span aria-hidden="true">💡</span> Bu hikâyeden aklımızda kalan</h2><p>{escape(p.get('lesson', ''))}</p></aside>
   <div class="tags">{tags}</div>
