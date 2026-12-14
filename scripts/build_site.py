@@ -108,9 +108,7 @@ class Site:
             f'<span aria-hidden="true">{c["emoji"]}</span> {escape(c["name"])}</a>'
             for c in self.cfg["categories"])
         nav += (f'<a class="nav-extra" href="{root}kitaplar.html"{act if active == "kitaplar" else ""}>'
-                f'<span aria-hidden="true">📚</span> Yılın Kitapları</a>'
-                f'<a class="nav-extra" href="{root}sozler.html"{act if active == "sozler" else ""}>'
-                f'<span aria-hidden="true">🔖</span> Sözler</a>')
+                f'<span aria-hidden="true">📚</span> Yılın Kitapları</a>')
         canon = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
         return f"""<!DOCTYPE html>
 <html lang="{s['language']}">
@@ -188,6 +186,21 @@ class Site:
                 f'<button class="quote-copy" type="button" data-copy-quote>Sözü kopyala</button></div>'
                 f'</figure>')
 
+    def quote_ticker(self) -> str:
+        """Ana sayfanın köşesinde yavaşça kayan günün sözü şeridi."""
+        if not self.quotes:
+            return ""
+        q = self.quotes[0]
+        line = (f'<span class="qt-item"><span class="qt-text">“{escape(q["text"])}”</span>'
+                f'<span class="qt-by">{escape(q["book"])} · {escape(q.get("author", ""))}</span>'
+                f'<span class="qt-sep" aria-hidden="true">✦</span></span>')
+        secs = max(28, round(len(q["text"] + q["book"] + q.get("author", "")) * 0.42))
+        return (f'<div class="wrap qt-wrap"><a class="quote-ticker" href="sozler.html" '
+                f'aria-label="Günün sözü: {escape(q["text"])} ({escape(q["book"])}, {escape(q.get("author", ""))})">'
+                f'<span class="qt-label" aria-hidden="true"><span class="qt-dot"></span>Günün sözü</span>'
+                f'<span class="qt-viewport" aria-hidden="true"><span class="qt-track" style="--qt-dur:{secs}s">'
+                f'{line}{line}</span></span></a></div>')
+
     def books_teaser(self) -> str:
         books = self.books.get("books", [])[:3]
         if not books:
@@ -249,13 +262,12 @@ class Site:
 
     # ---------------- sayfalar
     def home(self) -> str:
-        quote = self.quote_card(self.quotes[0], "") if self.quotes else ""
-        greet = f"""<section class="hello wrap-narrow">
+        greet = f"""{self.quote_ticker()}<section class="hello wrap-narrow">
   <p class="hello-greet" data-greet>Merhaba 👋</p>
   <h1>{escape(self.s['tagline'])}</h1>
   <p class="hello-sub">{escape(self.s['description'])}</p>
 </section>
-<div class="wrap-narrow home-extras">{quote}{self.books_teaser()}</div>"""
+<div class="wrap-narrow home-extras">{self.books_teaser()}</div>"""
         if not self.posts:
             body = greet + '<p class="empty wrap-narrow">İlk hikâye çok yakında burada olacak. 🌱</p>'
         else:
