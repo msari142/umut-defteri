@@ -104,7 +104,11 @@ class Site:
 <html lang="{s['language']}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="{escape(s['name'])}">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="{root}assets/manifest.webmanifest">
+<link rel="apple-touch-icon" href="{root}assets/icon-180.png">
 <title>{escape(full)}</title>
 <meta name="description" content="{escape(description)}">
 <meta property="og:title" content="{escape(title)}">
@@ -205,6 +209,7 @@ class Site:
   <div class="tags">{tags}</div>
   <div class="share-row">
     <span>Bu hikâye birinin gününü güzelleştirebilir:</span>
+    <button class="share-btn native" type="button" data-share="native">Paylaş</button>
     <a class="share-btn wa" data-share="wa" href="#">WhatsApp</a>
     <a class="share-btn x" data-share="x" href="#">X</a>
     <button class="share-btn copy" type="button" data-share="copy">Bağlantıyı kopyala</button>

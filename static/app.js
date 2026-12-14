@@ -14,6 +14,40 @@
     });
   }
 
+  // Telefonda: aşağı kaydırınca başlığı gizle, yukarı kaydırınca göster; başa dön düğmesi
+  var header = document.querySelector(".site-header");
+  var toTop = document.createElement("button");
+  toTop.className = "to-top";
+  toTop.type = "button";
+  toTop.setAttribute("aria-label", "Başa dön");
+  toTop.textContent = "↑";
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.body.appendChild(toTop);
+  var lastY = window.scrollY, ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (header && window.innerWidth <= 640) {
+        if (y > lastY + 6 && y > 140) header.classList.add("gizli");
+        else if (y < lastY - 6 || y < 140) header.classList.remove("gizli");
+      } else if (header) {
+        header.classList.remove("gizli");
+      }
+      toTop.classList.toggle("gorunur", y > 900);
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Seçili tür menüde görünür olsun (telefonda yatay kaydırmalı menü)
+  var active = document.querySelector(".cat-nav a.active");
+  if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
+
+  // Telefonun kendi paylaşım menüsü varsa onu kullan
+  if (navigator.share) root.classList.add("paylasim-var");
+
   // Günün saatine göre selam
   var greet = document.querySelector("[data-greet]");
   if (greet) {
@@ -64,6 +98,7 @@
       ev.preventDefault();
       var url = location.href, title = document.title;
       var kind = b.dataset.share;
+      if (kind === "native" && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
       if (kind === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener");
       if (kind === "x") window.open("https://x.com/intent/post?text=" + encodeURIComponent(title) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
       if (kind === "copy" && navigator.clipboard) {
