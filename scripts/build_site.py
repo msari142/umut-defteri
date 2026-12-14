@@ -5,6 +5,7 @@ Ek paket gerektirmez (yalnızca Python standart kütüphanesi).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -54,6 +55,11 @@ class Site:
         self.posts = sorted(posts, key=lambda p: p["published"], reverse=True)
         self.cats = {c["slug"]: c for c in cfg["categories"]}
         self.now = datetime.now(TR_TZ)
+        # CSS/JS değişince tarayıcıların eski kopyayı kullanmaması için sürüm etiketi
+        h = hashlib.sha1()
+        for f in sorted(STATIC_DIR.iterdir()):
+            h.update(f.read_bytes())
+        self.ver = h.hexdigest()[:8]
 
     def cat(self, slug: str) -> dict:
         return self.cats.get(slug) or {"slug": slug, "name": slug, "emoji": "✨", "color": "#d9733b"}
@@ -122,7 +128,7 @@ class Site:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={self.ver}">
 <script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {extra_head}
 </head>
@@ -144,7 +150,7 @@ class Site:
   <p>{escape(s['description'])}</p>
   <p class="footer-links"><a href="{root}hakkinda.html">Bu defter nasıl yazılıyor?</a> · <a href="{root}rss.xml">RSS</a></p>
 </div></footer>
-<script src="{root}assets/app.js" defer></script>
+<script src="{root}assets/app.js?v={self.ver}" defer></script>
 </body>
 </html>
 """
