@@ -22,7 +22,7 @@ Zamanlanmış görevler yalnızca **bilgisayar açıkken ve Claude uygulaması �
 | Dosya | Ne işe yarar |
 |---|---|
 | `YAZAR.md` | Claude'un her yazıda izlediği talimat (üslup, araştırma kuralları) |
-| `config.json` | Site adı, sloganı, yazı türleri ve renkleri |
+| `config.json` | Site adı, sloganı, yazı türleri, renkleri ve Türkiye hikâyelerinin oranı (`turkiye_orani`, şu an 0.8 = %80) |
 | `data/posts.json` | Yayımlanmış tüm yazılar |
 | `scripts/add_post.py` | Taslağı denetler ve yazıyı ekler |
 | `scripts/build_site.py` | Siteyi `public/` klasörüne üretir |

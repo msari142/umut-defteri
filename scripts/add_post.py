@@ -46,14 +46,32 @@ def slugify(text: str, limit: int = 60) -> str:
 
 
 # ---------------------------------------------------------------- komutlar
+REGIONS = ("turkiye", "dunya")
+
+
+def pick_region(cfg: dict, posts: list[dict]) -> str:
+    """Türkiye ve dünya hikâyelerini düzenli sırayla dağıt (varsayılan %80 Türkiye: 4 Türkiye, 1 dünya).
+
+    Oran 0.5 ile 1 arasında olmalı. k = her dünya hikâyesine düşen Türkiye hikâyesi sayısı.
+    """
+    ratio = cfg.get("turkiye_orani", 0.8)
+    if ratio >= 1:
+        return "turkiye"
+    k = max(1, round(ratio / (1 - ratio)))
+    recent = [p.get("region", "dunya") for p in posts[:k]]
+    return "turkiye" if "dunya" in recent or len(recent) < k else "dunya"
+
+
 def cmd_tur() -> int:
     """Son yazılarda en az kullanılan türü seçer ve tekrar etmemek için son yazıları listeler."""
     cfg, posts = config(), load_posts()
     recent = Counter(p["category"] for p in posts[:10])
     least = min(recent.get(c["slug"], 0) for c in cfg["categories"])
     cat = random.choice([c for c in cfg["categories"] if recent.get(c["slug"], 0) == least])
+    region = pick_region(cfg, posts)
     print(f"BUGÜNKÜ TÜR: {cat['slug']} ({cat['name']})")
     print(f"TÜRÜN TARİFİ: {cat['description']}")
+    print(f"BÖLGE: {region} ({'Türkiye’den bir hikâye, Türkçe kaynaklardan' if region == 'turkiye' else 'Dünyadan bir hikâye, yabancı kaynaklardan'})")
     print("\nSON YAZILAR (bu hikâyeleri tekrar yazma):")
     for p in posts[:40]:
         print(f"- {p['title']} | {', '.join(s['url'] for s in p['sources'])}")
@@ -63,7 +81,7 @@ def cmd_tur() -> int:
 
 
 REQUIRED = {"baslik": str, "spot": str, "paragraflar": list, "ders": str, "kategori": str,
-            "etiketler": list, "emoji": str, "kaynaklar": list}
+            "etiketler": list, "emoji": str, "bolge": str, "kaynaklar": list}
 
 
 def cmd_ekle(draft_path: str) -> int:
@@ -89,6 +107,10 @@ def cmd_ekle(draft_path: str) -> int:
         if not d["kaynaklar"] or not all(isinstance(s, dict) and str(s.get("url", "")).startswith("http")
                                          and s.get("ad") for s in d["kaynaklar"]):
             errors.append("en az bir kaynak gerekli; her kaynakta 'ad' ve 'http' ile başlayan 'url' olmalı")
+        if d["bolge"] not in REGIONS:
+            errors.append("bolge 'turkiye' ya da 'dunya' olmalı")
+        if d["bolge"] == "turkiye" and len(d["kaynaklar"]) < 2:
+            errors.append("Türkiye hikâyelerinde en az 2 ayrı kaynak gerekli")
         if len(d["baslik"]) > 100:
             errors.append("başlık 100 karakteri geçmemeli")
     if errors:
@@ -108,6 +130,7 @@ def cmd_ekle(draft_path: str) -> int:
         "body": [p.strip() for p in d["paragraflar"] if p.strip()],
         "lesson": d["ders"].strip(),
         "category": d["kategori"],
+        "region": d["bolge"],
         "tags": [t.strip().lower() for t in d["etiketler"] if t.strip()][:5],
         "emoji": d["emoji"].strip()[:4] or "✨",
         "sources": [{"name": s["ad"].strip(), "url": s["url"].strip()} for s in d["kaynaklar"]],

@@ -14,6 +14,7 @@
     "max_page_fetches": 3
   },
   "keep_last_posts": 500,
+  "turkiye_orani": 0.8,
   "categories": [
     { "slug": "ilham", "name": "İlham Veren", "emoji": "✨", "color": "#d9733b",
       "description": "Zorluklara rağmen pes etmeyen, umut aşılayan sıradan insanların olağanüstü hikâyeleri." },

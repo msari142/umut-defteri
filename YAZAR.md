@@ -8,10 +8,15 @@ Blog "Umut Defteri": İnsanın içini ısıtan, düşündüren, bazen de güldü
 ```
 python scripts/add_post.py tur
 ```
-Çıktıda bugünkü yazı türü, türün tarifi ve son yazıların listesi var. Bu listedeki hikâyeleri ve kaynakları tekrar kullanma.
+Çıktıda bugünkü yazı türü, türün tarifi, **bölge** (`turkiye` ya da `dunya`) ve son yazıların listesi var. Bu listedeki hikâyeleri ve kaynakları tekrar kullanma. Yazıların yaklaşık %80'i Türkiye'den, %20'si dünyadan olur; bölgeyi betik belirler, ona uy.
 
 ## 2. Araştır
-- Web arama aracıyla türe uyan **gerçek ve doğrulanabilir tek bir hikâye** bul. İngilizce ve diğer dillerdeki kaynaklara da bak; yabancı kaynaklar Türk okurun bilmediği hikâyeler barındırır. İyi başlangıç noktaları: Good News Network, Positive News, Reasons to be Cheerful, Upworthy, BBC, The Guardian, AP, Reuters, NPR.
+- Web arama aracıyla türe ve bölgeye uyan **gerçek ve doğrulanabilir tek bir hikâye** bul.
+- **Bölge `turkiye` ise:** Türkiye'de yaşanmış bir hikâyeyi Türkçe kaynaklarda ara. Başlangıç noktaları:
+  - Haber: Anadolu Ajansı, TRT Haber, BBC Türkçe, DW Türkçe, NTV, Habertürk. Yurt içinden iyilik, dayanışma, başarı ve azim hikâyeleri ara: köyünden kürsüye çıkan sporcular, okul ya da kütüphane yaptıran hayırseverler, ödül alan öğrenciler, mesleğini tutkuyla sürdüren ustalar, hayvanlara ve doğaya sahip çıkanlar.
+  - Bilim ve teknoloji: TÜBİTAK Bilim ve Teknik dergisi, üniversitelerin haber sayfaları ve Türkçe bilim-teknoloji haber siteleri. Türk bilim insanlarının, mühendislerin ve gençlerin buluşlarını, yarışma derecelerini, girişimlerini ara.
+  - Aynı hikâyeyi **en az iki ayrı kaynaktan** doğrula ve ikisini de kaynak olarak göster.
+- **Bölge `dunya` ise:** Yabancı kaynaklarda Türk okurun bilmediği bir hikâye ara. İyi başlangıç noktaları: Good News Network, Positive News, Reasons to be Cheerful, Upworthy, BBC, The Guardian, AP, Reuters, NPR.
 - Mümkünse son 30 günde yayımlanmış bir hikâye seç. Zamansız bir başarı hikâyesi de olabilir, ama çok bilinen klişelerden (Steve Jobs, Edison'un ampulü vb.) kaçın.
 - Seçtiğin hikâyenin en az bir güvenilir kaynağını **açıp oku** ve ayrıntıları oradan doğrula.
 - Kaçın: siyasi kutuplaşma, trajedi istismarı, reklam/sponsorlu içerik, doğrulanamayan viral iddialar, çocukların mahremiyetini zedeleyen ayrıntılar.
@@ -21,6 +26,7 @@ python scripts/add_post.py tur
 Kurallar:
 - **Yalnızca kaynaklarda okuduğun bilgileri kullan.** İsim, rakam, tarih, alıntı veya olay uydurma.
 - Kaynak metni çevirip kopyalama. Hikâyeyi kendi cümlelerinle, Türk okura uyarlayarak yeniden anlat. Gerekirse yabancı kavramları kısaca açıkla.
+- **Türkçe kaynaklarda daha da dikkatli ol:** Kaynağın cümlelerini, paragraf sırasını ya da kalıplarını kelimesi kelimesine değiştirerek yeniden yazma. İki kaynaktan olayları ve gerçekleri çıkar, kaynak metinleri bir kenara bırak ve hikâyeyi sıfırdan, kendi kurgunla anlat. Haber diliyle değil, blogun sıcak anlatımıyla yaz. Kaynaktan doğrudan alıntı yalnızca kişinin kendi sözü ise, kısa ise ve tırnak içinde verilmişse kullanılabilir.
 - Üslup sıcak, samimi ve akıcı olsun. Yerinde, hafif bir mizah olabilir, ama kimseyle dalga geçme.
 - Başlık merak uyandırsın ama tık tuzağı olmasın (en fazla 80 karakter).
 - Spot 1-2 cümle olsun, okuru içeri çeksin.
@@ -37,7 +43,11 @@ Taslağı `data/taslak.json` dosyasına UTF-8 olarak tam şu yapıda yaz:
   "kategori": "1. adımdaki tür kodu (ör. gulumseten)",
   "etiketler": ["…", "…", "…"],
   "emoji": "😄",
-  "kaynaklar": [{"ad": "Yayın adı", "url": "https://… (gerçekten açıp okuduğun adres)"}]
+  "bolge": "1. adımdaki bölge (turkiye ya da dunya)",
+  "kaynaklar": [
+    {"ad": "Yayın adı", "url": "https://… (gerçekten açıp okuduğun adres)"},
+    {"ad": "İkinci yayın adı", "url": "https://… (turkiye bölgesinde zorunlu)"}
+  ]
 }
 ```
 
