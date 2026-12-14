@@ -2,3 +2,5 @@ public/
 __pycache__/
 .venv/
 data/taslak.json
+data/soz_taslak.json
+data/kitap_taslak.json

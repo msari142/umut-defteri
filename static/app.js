@@ -109,4 +109,18 @@
       }
     });
   });
+
+  // Sözü kopyala: "söz" — Kitap, Yazar
+  document.querySelectorAll("[data-copy-quote]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var card = b.closest(".quote-card");
+      var text = "“" + card.querySelector("blockquote").innerText.trim() + "” — " +
+        card.querySelector("cite").innerText.trim() + ", " + card.querySelector("figcaption span").innerText.split(" · ")[0];
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = "Kopyalandı ✓";
+        setTimeout(function () { b.textContent = "Sözü kopyala"; }, 2000);
+      });
+    });
+  });
 })();
