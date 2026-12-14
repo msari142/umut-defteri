@@ -1,0 +1,4 @@
+public/
+__pycache__/
+.venv/
+data/taslak.json

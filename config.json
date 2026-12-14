@@ -1,0 +1,31 @@
+{
+  "site": {
+    "name": "Umut Defteri",
+    "tagline": "Her gün biraz ilham, biraz tebessüm",
+    "description": "Dünyanın dört bir yanından içinizi ısıtacak, düşündürecek ve bazen de güldürecek gerçek hikâyeler. Her gün yeni bir sayfa.",
+    "language": "tr",
+    "url": ""
+  },
+  "ai": {
+    "model": "claude-opus-5-5",
+    "research_effort": "medium",
+    "writing_effort": "medium",
+    "max_searches": 5,
+    "max_page_fetches": 3
+  },
+  "keep_last_posts": 500,
+  "categories": [
+    { "slug": "ilham", "name": "İlham Veren", "emoji": "✨", "color": "#d9733b",
+      "description": "Zorluklara rağmen pes etmeyen, umut aşılayan sıradan insanların olağanüstü hikâyeleri." },
+    { "slug": "basari", "name": "Başarı Hikâyesi", "emoji": "🏆", "color": "#b7791f",
+      "description": "Küçük başlangıçlardan büyük başarılara uzanan, emek ve azim dolu yolculuklar; girişimciler, sporcular, bilim insanları, öğrenciler." },
+    { "slug": "iyilik", "name": "İyilik Hâli", "emoji": "💛", "color": "#c2546b",
+      "description": "İnsanların birbirine, hayvanlara ya da doğaya yaptığı içten iyilikler; dayanışma ve topluluk hikâyeleri." },
+    { "slug": "gulumseten", "name": "Gülümseten", "emoji": "😄", "color": "#c79a1c",
+      "description": "Okurken gülümseten, tatlı, komik ya da sevimli gerçek olaylar; kimseyle dalga geçmeyen, içten bir mizah." },
+    { "slug": "gelisim", "name": "Kendini Geliştir", "emoji": "🌱", "color": "#4f8a63",
+      "description": "Bir alışkanlık, bir hata ya da bir araştırmadan çıkan, insanın kendini geliştirmesine yarayan ders veren gerçek hikâyeler." },
+    { "slug": "merak", "name": "Şaşırtan", "emoji": "🔭", "color": "#4a78a6",
+      "description": "Dünyaya yeniden hayret ettiren, umut veren keşifler, buluşlar ve sıra dışı olaylar." }
+  ]
+}
