@@ -88,14 +88,19 @@ class Site:
                 f'<span>· {reading_min(p)} dk okuma</span><span class="read-more">Devamını oku →</span></div>'
                 f'</div></article>')
 
-    def feed(self, posts: list[dict], root: str) -> str:
+    def feed(self, posts: list[dict], root: str, insert: str = "", after: int = 4) -> str:
+        """insert: akışın içinde, 'after' sayıda yazıdan sonra gösterilecek kutu."""
         out, last = [], None
-        for p in posts:
+        for n, p in enumerate(posts):
+            if insert and n == after:
+                out.append(insert)
+                insert = ""
             label = day_label(p["published"], self.now)
             if label != last:
                 out.append(f'<div class="day-divider"><span>{escape(label)}</span></div>')
                 last = label
             out.append(self.card(p, root))
+        out.append(insert)  # yazı sayısı azsa en sonda
         return f'<div class="feed" data-feed>{"".join(out)}</div>'
 
     def page(self, *, root: str, title: str, description: str, body: str, active: str = "",
@@ -108,7 +113,7 @@ class Site:
             f'<span aria-hidden="true">{c["emoji"]}</span> {escape(c["name"])}</a>'
             for c in self.cfg["categories"])
         nav += (f'<a class="nav-extra" href="{root}kitaplar.html"{act if active == "kitaplar" else ""}>'
-                f'<span aria-hidden="true">📚</span> Yılın Kitapları</a>')
+                f'<span aria-hidden="true">📚</span> Haftanın Kitapları</a>')
         canon = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
         return f"""<!DOCTYPE html>
 <html lang="{s['language']}">
@@ -152,7 +157,7 @@ class Site:
 <footer class="site-footer"><div class="wrap">
   <a class="logo small" href="{root}index.html"><span class="logo-mark" aria-hidden="true">☀</span>{escape(s['name'])}</a>
   <p>{escape(s['description'])}</p>
-  <p class="footer-links"><a href="{root}hakkinda.html">Bu defter nasıl yazılıyor?</a> · <a href="{root}kitaplar.html">Yılın kitapları</a> · <a href="{root}sozler.html">Söz arşivi</a> · <a href="{root}rss.xml">RSS</a></p>
+  <p class="footer-links"><a href="{root}hakkinda.html">Hakkında</a> · <a href="{root}kitaplar.html">Haftanın kitapları</a> · <a href="{root}sozler.html">Söz arşivi</a> · <a href="{root}rss.xml">RSS</a></p>
 </div></footer>
 <script src="{root}assets/app.js?v={self.ver}" defer></script>
 </body>
@@ -207,8 +212,8 @@ class Site:
             return ""
         items = "".join(f'<li><span class="rank">{b["rank"]}</span><span><strong>{escape(b["title"])}</strong>'
                         f'<small>{escape(b["author"])}</small></span></li>' for b in books)
-        return (f'<aside class="books-teaser"><div><h2>📚 Yılın kitapları</h2>'
-                f'<p>Son 12 ayda en çok okunan Türkçe kitaplar.</p></div>'
+        return (f'<aside class="books-teaser"><div><h2>📚 Haftanın kitapları</h2>'
+                f'<p>Bu hafta en çok satanlardan ilk üç.</p></div>'
                 f'<ol>{items}</ol><a class="books-more" href="kitaplar.html">Listenin tamamı →</a></aside>')
 
     def books_page(self) -> str:
@@ -229,19 +234,19 @@ class Site:
                     f'<p class="book-desc">{escape(b["description"])}</p>'
                     f'<p class="book-src">Doğrulandığı listeler: {src}</p></div></li>')
             method = f'<p class="books-method">{escape(data.get("method", ""))}</p>' if data.get("method") else ""
-            content = (f'<p class="books-meta">Dönem: <strong>{escape(data["period"])}</strong> · '
+            content = (f'<p class="books-meta">Hafta: <strong>{escape(data["period"])}</strong> · '
                        f'Son güncelleme: {d.day} {AYLAR[d.month - 1]} {d.year}</p>{method}'
                        f'<ol class="book-list">{"".join(items)}</ol>')
         else:
             content = '<p class="empty">Liste hazırlanıyor, çok yakında burada. 📚</p>'
         body = f"""<section class="hello wrap-narrow">
   <p class="hello-emoji" aria-hidden="true">📚</p>
-  <h1>Yılın Kitapları</h1>
-  <p class="hello-sub">Son 12 ayda Türkiye'de en çok okunan, Türkçe yazılmış ya da Türkçeye çevrilmiş kitaplar. Her kitap en az iki ayrı listeden doğrulanır; liste her hafta güncellenir.</p>
+  <h1>Haftanın Kitapları</h1>
+  <p class="hello-sub">Bu hafta Türkiye'de en çok satan, Türkçe yazılmış ya da Türkçeye çevrilmiş 10 kitap. Liste her pazartesi yenilenir.</p>
 </section>
 <div class="wrap-narrow">{content}</div>"""
-        return self.page(root="", title="Yılın Kitapları", body=body, active="kitaplar",
-                         description="Son 12 ayın en popüler Türkçe ve Türkçeye çevrilmiş kitapları.",
+        return self.page(root="", title="Haftanın Kitapları", body=body, active="kitaplar",
+                         description="Haftanın en çok satan 10 Türkçe ve Türkçeye çevrilmiş kitabı.",
                          canonical=self.abs_url("kitaplar.html"))
 
     def quotes_page(self) -> str:
@@ -266,12 +271,11 @@ class Site:
   <p class="hello-greet" data-greet>Merhaba 👋</p>
   <h1>{escape(self.s['tagline'])}</h1>
   <p class="hello-sub">{escape(self.s['description'])}</p>
-</section>
-<div class="wrap-narrow home-extras">{self.books_teaser()}</div>"""
+</section>"""
         if not self.posts:
             body = greet + '<p class="empty wrap-narrow">İlk hikâye çok yakında burada olacak. 🌱</p>'
         else:
-            body = greet + f'<div class="wrap-narrow">{self.feed(self.posts, "")}</div>'
+            body = greet + f'<div class="wrap-narrow">{self.feed(self.posts, "", insert=self.books_teaser())}</div>'
         return self.page(root="", title=self.s["name"], description=self.s["description"], body=body,
                          active="home", canonical=self.abs_url("index.html"))
 
@@ -327,7 +331,7 @@ class Site:
     <button class="share-btn copy" type="button" data-share="copy">Bağlantıyı kopyala</button>
   </div>
   <aside class="sources"><h3>Kaynaklar</h3><ul>{sources}</ul>
-    <p>Bu yazı, yukarıdaki kaynaklardaki bilgilerden yararlanılarak yapay zekâ desteğiyle Türkçe olarak yeniden yazılmıştır.</p></aside>
+    <p>📷 Varsa hikâyenin fotoğraf ve videolarına yukarıdaki kaynaklardan ulaşabilirsiniz.</p></aside>
   {nav}
 </article>
 <div class="wrap-narrow">{related_html}</div>"""
@@ -337,14 +341,14 @@ class Site:
 
     def about(self) -> str:
         body = f"""<article class="post wrap-narrow">
-<header class="post-head"><h1>Bu defter nasıl yazılıyor?</h1>
-<p class="post-spot">{escape(self.s['name'])}, her gün birkaç yeni sayfa açan, kendi kendine yazılan bir hikâye defteri.</p></header>
+<header class="post-head"><h1>Umut Defteri hakkında</h1>
+<p class="post-spot">{escape(self.s['name'])}, her gün birkaç yeni sayfa açan bir hikâye defteri.</p></header>
 <div class="post-body">
-<p>Günde birkaç kez, bir yapay zekâ asistanı (Claude) dünyanın dört bir yanındaki güvenilir yayınlarda ilham verici, düşündüren ya da gülümseten gerçek hikâyeler arar. Seçtiği hikâyeyi kaynaklarından doğrular, ardından Türk okura uygun, sıcak bir dille kendi cümleleriyle yeniden yazar.</p>
-<p>Her yazının altında, bilgilerin alındığı orijinal kaynaklar listelenir. Hikâyenin tamamını ve orijinal fotoğraflarını oradan inceleyebilirsiniz.</p>
-<p>Yapay zekâ özenli olsa da hata yapabilir. Bir yanlışlık görürseniz kaynağa göz atmanızı öneririz.</p>
+<p>Burada Türkiye'den ve dünyadan ilham veren, düşündüren ya da gülümseten gerçek hikâyeler bulursunuz. Hikâyeler, yayımlanmış haberlerden derlenir ve sıcak bir dille yeniden anlatılır.</p>
+<p>Her yazının altında, bilgilerin alındığı kaynaklar listelenir. Varsa hikâyenin fotoğraf ve videolarına da bu kaynaklardan ulaşabilirsiniz.</p>
+<p>Bir yanlışlık görürseniz kaynağa göz atmanızı öneririz.</p>
 </div></article>"""
-        return self.page(root="", title="Hakkında", description="Umut Defteri nasıl yazılıyor?", body=body)
+        return self.page(root="", title="Hakkında", description="Umut Defteri hakkında", body=body)
 
     def rss(self) -> str:
         base = self.s.get("url", "").rstrip("/")

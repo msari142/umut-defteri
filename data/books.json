@@ -1,29 +1,33 @@
 {
- "updated": "2026-12-14",
- "period": "Aralık 2025 – Aralık 2026",
- "method": "Gazete Oksijen'in haftalık çok satanlar arşivi, Kitapyurdu haftalık listesi, Ankara Edebiyat'ın Kitapyurdu Temmuz derlemesi, Ne Okuyorum? haftalık listesi ve Onedio'nun 2026 derlemesi karşılaştırıldı; en çok listede ve en üst sıralarda görünen kitaplar öne alındı.",
+ "updated": "2026-12-15",
+ "period": "14 – 20 Aralık 2026",
+ "method": "Kitapyurdu, BKM Kitap, Gazete Oksijen ve D&R çok satanlar listelerinin en az ikisinde yer alan kitaplar.",
  "books": [
   {
    "rank": 1,
-   "title": "Taş Kâğıt Makas",
-   "author": "Alice Feeney",
-   "translator": "Zehra Uzun",
-   "publisher": "Yabancı Yayınları",
+   "title": "Portakal ve Ekmek Bıçağı",
+   "author": "Cheong Ye",
+   "translator": "Tayfun Kartav",
+   "publisher": "İthaki Yayınları",
    "language": "ceviri",
-   "genre": "Gerilim",
-   "description": "Evliliği sarsılan bir çiftin ıssız bir yerde geçirdiği yıl dönümü hafta sonunu anlatan, sırlar ve ters köşelerle ilerleyen bir gerilim romanı. Yıl boyunca neredeyse her listede üst sıralardaydı.",
+   "genre": "Roman",
+   "description": "Herkesi memnun etmeye çalışan öğretmen Yeong-a, duygularını düzenlemeyi vaat eden bir programa katılınca bastırdığı öfkesiyle yüz yüze gelir. Kabul görme baskısını sorgulayan kısa bir Kore romanı.",
    "sources": [
     {
-     "name": "Ankara Edebiyat – Temmuz 2026 Kitapyurdu çok satanlar",
-     "url": "https://ankaraedebiyat.com.tr/temmuz-2026da-en-cok-satis-yapan-kitaplar/"
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
-     "name": "Ne Okuyorum? – Haftanın çok satanları (16 Eylül 2026)",
-     "url": "https://www.neokuyorum.org/haftanin-cok-satan-kitaplari-kurgu-kurgu-disi-ve-cocuk-16-eylul-2026/"
+     "name": "BKM Kitap – Son 7 gün",
+     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
     },
     {
-     "name": "Gazete Oksijen – Çok satan kitaplar 2026",
+     "name": "Gazete Oksijen – Haftalık liste",
      "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
     }
    ]
   },
@@ -42,105 +46,21 @@
      "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
-     "name": "Gazete Oksijen – Çok satan kitaplar 2026",
+     "name": "BKM Kitap – Son 7 gün",
+     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
+    },
+    {
+     "name": "Gazete Oksijen – Haftalık liste",
      "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
     },
     {
-     "name": "Onedio – 2026'nın en çok satan kitapları",
-     "url": "https://onedio.com/haber/turkiye-nin-sepetini-dolduran-kitaplar-2026-nin-en-cok-satan-kitaplari-1401939"
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
     }
    ]
   },
   {
    "rank": 3,
-   "title": "Gece Yarısı Kütüphanesi",
-   "author": "Matt Haig",
-   "translator": "Kıvanç Güney",
-   "publisher": "Domingo Yayınevi",
-   "language": "ceviri",
-   "genre": "Roman",
-   "description": "Hayatından vazgeçmenin eşiğindeki Nora, yaşamla ölüm arasındaki bir kütüphanede başka seçimlerle yaşayabileceği hayatları deniyor. Pişmanlıklar ve ikinci şanslar üzerine umut veren bir roman.",
-   "sources": [
-    {
-     "name": "Ankara Edebiyat – Temmuz 2026 Kitapyurdu çok satanlar",
-     "url": "https://ankaraedebiyat.com.tr/temmuz-2026da-en-cok-satis-yapan-kitaplar/"
-    },
-    {
-     "name": "Ne Okuyorum? – Haftanın çok satanları (16 Eylül 2026)",
-     "url": "https://www.neokuyorum.org/haftanin-cok-satan-kitaplari-kurgu-kurgu-disi-ve-cocuk-16-eylul-2026/"
-    },
-    {
-     "name": "Onedio – 2026'nın en çok satan kitapları",
-     "url": "https://onedio.com/haber/turkiye-nin-sepetini-dolduran-kitaplar-2026-nin-en-cok-satan-kitaplari-1401939"
-    }
-   ]
-  },
-  {
-   "rank": 4,
-   "title": "Bahçıvan ve Ölüm",
-   "author": "Georgi Gospodinov",
-   "translator": "Hasine Şen Karadeniz",
-   "publisher": "Metis Yayınları",
-   "language": "ceviri",
-   "genre": "Roman",
-   "description": "Bulgar yazarın, bahçesine tutkuyla bağlı babasının son aylarını ve ölümünü anlattığı kişisel bir roman. Yas, hafıza ve sevgi üzerine sade ama derin bir metin.",
-   "sources": [
-    {
-     "name": "Ne Okuyorum? – Haftanın çok satanları (16 Eylül 2026)",
-     "url": "https://www.neokuyorum.org/haftanin-cok-satan-kitaplari-kurgu-kurgu-disi-ve-cocuk-16-eylul-2026/"
-    },
-    {
-     "name": "Ankara Edebiyat – Temmuz 2026 Kitapyurdu çok satanlar",
-     "url": "https://ankaraedebiyat.com.tr/temmuz-2026da-en-cok-satis-yapan-kitaplar/"
-    },
-    {
-     "name": "Kitapyurdu – Haftalık çok satanlar",
-     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
-    }
-   ]
-  },
-  {
-   "rank": 5,
-   "title": "Yaşamak",
-   "author": "Yu Hua",
-   "translator": "Bahar Kılıç",
-   "publisher": "Jaguar Kitap",
-   "language": "ceviri",
-   "genre": "Roman",
-   "description": "Varlıklı bir ailenin savurgan oğlu Fugui'nin, 20. yüzyıl Çin'inin çalkantıları içinde her şeyini kaybedip yine de yaşamaya tutunmasını anlatan sarsıcı bir roman.",
-   "sources": [
-    {
-     "name": "Ne Okuyorum? – Haftanın çok satanları (16 Eylül 2026)",
-     "url": "https://www.neokuyorum.org/haftanin-cok-satan-kitaplari-kurgu-kurgu-disi-ve-cocuk-16-eylul-2026/"
-    },
-    {
-     "name": "Kitapyurdu – Haftalık çok satanlar",
-     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
-    }
-   ]
-  },
-  {
-   "rank": 6,
-   "title": "Portakal ve Ekmek Bıçağı",
-   "author": "Cheong Ye",
-   "translator": "Tayfun Kartav",
-   "publisher": "İthaki Yayınları",
-   "language": "ceviri",
-   "genre": "Roman",
-   "description": "Herkesi memnun etmeye çalışan öğretmen Yeong-a, duygularını düzenlemeyi vaat eden bir programa katılınca bastırdığı öfkesiyle yüz yüze gelir. Kabul görme baskısını sorgulayan kısa bir Kore romanı.",
-   "sources": [
-    {
-     "name": "Gazete Oksijen – Çok satan kitaplar 2026",
-     "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
-    },
-    {
-     "name": "Kitapyurdu – Haftalık çok satanlar",
-     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
-    }
-   ]
-  },
-  {
-   "rank": 7,
    "title": "Kervankıran",
    "author": "Zülfü Livaneli",
    "translator": "",
@@ -150,17 +70,21 @@
    "description": "Livaneli'nin Kasım 2026'da çıkan romanı, memleketten kente ve yabancı şehirlere uzanan göç hikâyesini Zühre'nin yolculuğu üzerinden çok sesli biçimde anlatıyor.",
    "sources": [
     {
-     "name": "Gazete Oksijen – Çok satan kitaplar 2026",
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "Gazete Oksijen – Haftalık liste",
      "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
     },
     {
-     "name": "Kitapyurdu – Haftalık çok satanlar",
-     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
     }
    ]
   },
   {
-   "rank": 8,
+   "rank": 4,
    "title": "Roma'nın Beş Günü",
    "author": "Ahmet Ümit",
    "translator": "",
@@ -170,52 +94,148 @@
    "description": "Ahmet Ümit'in Ekim 2026'da yayımlanan yeni romanı, çıktığı haftalardan itibaren yerli çok satanlar listelerinin ilk sıralarına yerleşti.",
    "sources": [
     {
-     "name": "Gazete Oksijen – Çok satan kitaplar 2026",
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "Gazete Oksijen – Haftalık liste",
      "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
     },
     {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "title": "Taş Kâğıt Makas",
+   "author": "Alice Feeney",
+   "translator": "Zehra Uzun",
+   "publisher": "Yabancı Yayınları",
+   "language": "ceviri",
+   "genre": "Gerilim",
+   "description": "Evliliği sarsılan bir çiftin ıssız bir yerde geçirdiği yıl dönümü hafta sonunu anlatan, sırlar ve ters köşelerle ilerleyen bir gerilim romanı.",
+   "sources": [
+    {
      "name": "Kitapyurdu – Haftalık çok satanlar",
      "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "BKM Kitap – Son 7 gün",
+     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
+    },
+    {
+     "name": "Gazete Oksijen – Haftalık liste",
+     "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "title": "Saç Örgüsü",
+   "author": "Laetitia Colombani",
+   "translator": "Gülşah Ercenk",
+   "publisher": "Yan Pasaj",
+   "language": "ceviri",
+   "genre": "Roman",
+   "description": "Üç ayrı kıtada yaşayan ve birbirinden habersiz üç kadının, kaderlerine boyun eğmeyi reddederken görünmez bir bağla birbirine örülen hikâyesi.",
+   "sources": [
+    {
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "title": "Yaşamak",
+   "author": "Yu Hua",
+   "translator": "Bahar Kılıç",
+   "publisher": "Jaguar Kitap",
+   "language": "ceviri",
+   "genre": "Roman",
+   "description": "Varlıklı bir ailenin savurgan oğlu Fugui'nin, 20. yüzyıl Çin'inin çalkantıları içinde her şeyini kaybedip yine de yaşamaya tutunmasını anlatan sarsıcı bir roman.",
+   "sources": [
+    {
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "BKM Kitap – Son 7 gün",
+     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "title": "Başka Türlü Büyüseydim",
+   "author": "Saniye Bencik Kangal",
+   "translator": "",
+   "publisher": "Doğan Kitap",
+   "language": "turkce",
+   "genre": "Roman",
+   "description": "Aynı çocuğun, Deniz'in, üç farklı aile ikliminde büyüseydi nasıl birine dönüşeceğini anlatan; çocukluğun bugünkü sesimize etkisini düşündüren bir roman.",
+   "sources": [
+    {
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
     }
    ]
   },
   {
    "rank": 9,
-   "title": "Kocamın Karısı",
-   "author": "Alice Feeney",
-   "translator": "Beril Tüccarcıbaşıoğlu Uğur",
-   "publisher": "Yabancı Yayınları",
+   "title": "Muhabbet",
+   "author": "Virginia Evans",
+   "translator": "Ergin Kaptan",
+   "publisher": "April Yayıncılık",
    "language": "ceviri",
-   "genre": "Gerilim",
-   "description": "Koşudan dönen Eden'in anahtarı kapıya uymaz; kapıyı ona tıpatıp benzeyen bir kadın açar ve kocası Eden'i tanımaz. Kimlik ve güven üzerine kurulu, merak uyandıran bir gerilim.",
+   "genre": "Roman",
+   "description": "Yetmişli yaşlarındaki Sybil'in kardeşine, dostlarına ve tanıdıklarına yazdığı mektuplarla kurulan; geçmişle barışmaya dair sıcak bir ilk roman.",
    "sources": [
     {
-     "name": "Ankara Edebiyat – Temmuz 2026 Kitapyurdu çok satanlar",
-     "url": "https://ankaraedebiyat.com.tr/temmuz-2026da-en-cok-satis-yapan-kitaplar/"
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
-     "name": "Ne Okuyorum? – Haftanın çok satanları (16 Eylül 2026)",
-     "url": "https://www.neokuyorum.org/haftanin-cok-satan-kitaplari-kurgu-kurgu-disi-ve-cocuk-16-eylul-2026/"
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
     }
    ]
   },
   {
    "rank": 10,
-   "title": "Annemin Uyurgezer Geceleri",
-   "author": "Ayfer Tunç",
+   "title": "Dicle'nin Sandalı",
+   "author": "Nazan Bekiroğlu",
    "translator": "",
-   "publisher": "Can Yayınları",
+   "publisher": "Timaş Yayınları",
    "language": "turkce",
    "genre": "Roman",
-   "description": "Ekonomi profesörü Şehnaz, uyurgezer annesini izlerken aile sırlarıyla yüzleşir. Üç kuşak kadının hayatı üzerinden kadınlığın görünmeyen yüklerini anlatan kapsamlı bir roman.",
+   "description": "Onuncu yüzyıl Bağdat'ında, Beytü'l Hikme'nin asi öğrencisi Süryani çevirmen Yuhanna'nın peşinden dil, inanç ve aşk üzerine uzun bir yolculuk.",
    "sources": [
     {
-     "name": "Ankara Edebiyat – Temmuz 2026 Kitapyurdu çok satanlar",
-     "url": "https://ankaraedebiyat.com.tr/temmuz-2026da-en-cok-satis-yapan-kitaplar/"
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
-     "name": "Onedio – 2026'nın en çok satan kitapları",
-     "url": "https://onedio.com/haber/turkiye-nin-sepetini-dolduran-kitaplar-2026-nin-en-cok-satan-kitaplari-1401939"
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
     }
    ]
   }

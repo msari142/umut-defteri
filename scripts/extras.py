@@ -1,4 +1,4 @@
-"""Günün sözü ve yılın kitapları için yardımcı betik. Claude Code, SOZ.md ve KITAP.md talimatlarını izlerken bunu kullanır.
+"""Günün sözü ve haftanın kitapları için yardımcı betik. Claude Code, SOZ.md ve KITAP.md talimatlarını izlerken bunu kullanır.
 
     python scripts/extras.py soz-durum                         # bugünün sözü var mı, son sözler neler
     python scripts/extras.py soz-ekle data/soz_taslak.json     # sözü denetler ve bugünün sözü olarak ekler
@@ -116,7 +116,7 @@ def soz_ekle(path_s: str) -> int:
     return 0
 
 
-# ---------------------------------------------------------------- yılın kitapları
+# ---------------------------------------------------------------- haftanın kitapları
 def kitap_durum() -> int:
     data = load(BOOKS_FILE, None)
     if not data:
@@ -140,10 +140,10 @@ def kitap_yaz(path_s: str) -> int:
         return 1
     errors = []
     if not isinstance(d.get("donem"), str) or not d["donem"].strip():
-        errors.append("'donem' alanı gerekli (ör. 'Aralık 2025 - Aralık 2026')")
+        errors.append("'donem' alanı gerekli (ör. '14 – 20 Aralık 2026')")
     books = d.get("kitaplar")
-    if not isinstance(books, list) or not (5 <= len(books) <= 20):
-        errors.append("'kitaplar' 5 ile 20 arasında kitap içermeli")
+    if not isinstance(books, list) or not (5 <= len(books) <= 10):
+        errors.append("'kitaplar' 5 ile 10 arasında (hedef 10) kitap içermeli")
         books = []
     seen = set()
     for i, b in enumerate(books, 1):
