@@ -1,5 +1,48 @@
 [
  {
+  "id": "20261215-1816-koyun-doktoru-ok-atmaya-baslayinca-tutun-deposundan-cikan-sa",
+  "title": "Köyün doktoru ok atmaya başlayınca: Tütün deposundan çıkan şampiyonlar",
+  "spot": "Aile hekimi Ejder Sözen, eline ilk yayı bir kongre otelinin etkinliğinde aldı. Birkaç yıl sonra görev yaptığı Bencik köyünde, boş bir tütün deposunda şampiyonlar yetişiyordu.",
+  "body": [
+   "Tıp kongrelerinden genellikle bir yaka kartı, birkaç broşür ve bir tükenmez kalemle dönülür. Dr. Ejder Sözen ise 2007'de Antalya'daki bir hekim kongresinden yeni bir merakla döndü. Oteldeki animatör katılımcılara ok attırmış, Sözen de hayatında ilk kez eline yay almıştı.",
+   "Muğla'ya döndüğünde küçük bir sorun vardı: Şehirde ne okçuluk kulübü vardı ne de çalışacak bir yer. O da bir takım satın alıp bir tarlada atış yapmaya koyuldu. Öğretmeni kitaplar ve internetteki videolardı.",
+   "Sonra tayini Yatağan'a bağlı Bencik'e çıktı. Burası ilçe merkezine 18 kilometre uzakta, ormanın içinde küçük bir dağ köyü. Doktor yayını da yanında getirdi ve sağlık ocağının bahçesinde çalışmaya devam etti. Derken belediye başkanından, kulüp kurabilmek için sporcu olacak çocuklar bulmasını istedi. İlk aday başkanın dokuz yaşındaki yeğeni Emircan Haney oldu.",
+   "Takımın ne salonu vardı ne de gösterişli bir tesisi. Yazın açık havada, kışın köyde boş duran eski tütün deposunda çalıştılar. Emircan daha dördüncü ayındayken Muğla'da düzenlenen Türkiye şampiyonasına katıldı ve ikinci oldu. Aklına millî formayı koyması da o günlere rastlıyor. Takımın ilk sporcularından Songül Lök ise millî takıma ondan da önce girmişti.",
+   "Köyün kızları da yayı eline aldı, takım büyüdü, 2018'de Bencik'e gerçek bir okçuluk tesisi yapıldı. Emircan 2017'de gençlerde dünya şampiyonu oldu. Ekim 2025'te, 24 yaşındayken, bu kez Çin'in Nankin kentindeki Dünya Kupası Finalleri'nde makaralı yayda altın madalya için yarıştı. Danimarkalı rakibini 149-148 yendi. Aradaki fark tek bir puandı.",
+   "Hikâye orada da bitmedi. Mayıs 2026'da Antalya'da, 41 ülkeden 300'ü aşkın sporcunun katıldığı Avrupa Şampiyonası'nda Emircan erkeklerde, yine Bencik'te yetişen Hazal Burun kadınlarda altın madalya aldı. Hazal da finali tek puanla, 147-146 kazandı. Köyde yetişen sporcuların bugüne kadar topladığı madalyaların sayısı 500'ü geçmiş durumda.",
+   "Sözen artık millî takımda da antrenörlük yapıyor. Emircan onu anlatırken \"sadece bir antrenör değil, aynı zamanda ilham kaynağı\" diyor. Bir aile hekiminden beklenen, köyün tansiyonunu düşürmesidir; Bencik'in doktoru ise tek puanlık finallerle epeyce yükseltmişe benziyor."
+  ],
+  "lesson": "Bir otel etkinliğinde atılan birkaç ok, yıllar sonra bir dağ köyünden Avrupa'nın zirvesine uzanabiliyor. Bazen eksik olan yetenek değil, merakını yanında getirip çocuklarla paylaşan biri oluyor.",
+  "category": "basari",
+  "region": "turkiye",
+  "tags": [
+   "okçuluk",
+   "muğla",
+   "köy",
+   "spor"
+  ],
+  "emoji": "🏹",
+  "sources": [
+   {
+    "name": "DHA",
+    "url": "https://www.dha.com.tr/spor/dunya-sampiyonu-okcu-emircan-haney-yatagandan-zirveye-cikti-2743679"
+   },
+   {
+    "name": "Haber7 (AA)",
+    "url": "https://www.haber7.com/mugla/2405388-tutun-deposunda-yetisen-sampiyonlar"
+   },
+   {
+    "name": "Ekonomim",
+    "url": "https://www.ekonomim.com/sehirler/hazal-burun-ve-emircan-haney-avrupa-sampiyonu-haberi-896109"
+   },
+   {
+    "name": "Sözcü",
+    "url": "https://www.sozcu.com.tr/bencik-p251957"
+   }
+  ],
+  "published": "2026-12-15T18:16:33.810112+00:00"
+ },
+ {
   "id": "20261215-1515-hastalari-hic-aglamayan-doktor-site-deposundaki-oyuncak-hast",
   "title": "Hastaları hiç ağlamayan doktor: Site deposundaki oyuncak hastanesi",
   "spot": "Bülent Uysaler emekli olunca evde oturmaktan sıkıldı. Derken bir arkadaşı, çocuklarının bozuk oyuncaklarıyla kapısını çaldı ve İstanbul'da bir sitenin deposu hastaneye dönüştü.",
