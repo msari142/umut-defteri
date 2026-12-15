@@ -4,3 +4,7 @@ __pycache__/
 data/taslak.json
 data/soz_taslak.json
 data/kitap_taslak.json
+android/.gradle/
+android/**/build/
+*.p12
+*.apk

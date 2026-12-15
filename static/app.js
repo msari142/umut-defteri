@@ -45,6 +45,16 @@
   var active = document.querySelector(".cat-nav a.active");
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
 
+  // Android uygulamasında paylaşma ve kopyalama telefonun kendi özellikleriyle çalışır
+  var app = window.UmutApp;
+  var copyText = function (t) {
+    if (app) { app.kopyala(t); return Promise.resolve(); }
+    return navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  };
+  if (app && !navigator.share) {
+    navigator.share = function (d) { app.paylas(d.title || "", d.url || ""); return Promise.resolve(); };
+  }
+
   // Telefonun kendi paylaşım menüsü varsa onu kullan
   if (navigator.share) root.classList.add("paylasim-var");
 
@@ -101,8 +111,8 @@
       if (kind === "native" && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
       if (kind === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener");
       if (kind === "x") window.open("https://x.com/intent/post?text=" + encodeURIComponent(title) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
-      if (kind === "copy" && navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
+      if (kind === "copy") {
+        copyText(url).then(function () {
           b.textContent = "Kopyalandı ✓";
           setTimeout(function () { b.textContent = "Bağlantıyı kopyala"; }, 2000);
         });
@@ -116,8 +126,7 @@
       var card = b.closest(".quote-card");
       var text = "“" + card.querySelector("blockquote").innerText.trim() + "” — " +
         card.querySelector("cite").innerText.trim() + ", " + card.querySelector("figcaption span").innerText.split(" · ")[0];
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(function () {
+      copyText(text).then(function () {
         b.textContent = "Kopyalandı ✓";
         setTimeout(function () { b.textContent = "Sözü kopyala"; }, 2000);
       });

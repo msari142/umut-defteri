@@ -1,0 +1,27 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "io.github.msari142.umutdefteri"
+    compileSdk 35
+    defaultConfig {
+        applicationId "io.github.msari142.umutdefteri"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        // İmza anahtarı depoda durmaz; derleme sırasında GitHub gizli değişkenlerinden gelir.
+        yayin {
+            storeFile file(System.getenv("IMZA_DOSYA") ?: "yok.p12")
+            storeType "PKCS12"
+            storePassword System.getenv("IMZA_SIFRE")
+            keyAlias "umutdefteri"
+            keyPassword System.getenv("IMZA_SIFRE")
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.yayin } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0" }
