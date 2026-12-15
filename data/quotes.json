@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-15",
+  "text": "İnsan ancak yüreğiyle baktığı zaman doğruyu görebilir. Gerçeğin mayası gözle görülmez.",
+  "book": "Küçük Prens",
+  "author": "Antoine de Saint-Exupéry",
+  "translator": "Cemal Süreya, Tomris Uyar",
+  "publisher": "Can Çocuk Yayınları",
+  "language": "ceviri",
+  "note": "Tilkinin bu küçük sırrı, bugün karşılaştığımız herkese biraz daha sevgiyle bakmayı hatırlatıyor.",
+  "sources": [
+   {
+    "name": "Bianet",
+    "url": "https://bianet.org/yazi/colde-sakli-kalmis-kuyu-kucuk-prens-174341"
+   },
+   {
+    "name": "Cumhuriyet",
+    "url": "https://www.cumhuriyet.com.tr/haber/kucuk-prens-savaslari-177931"
+   },
+   {
+    "name": "Posta",
+    "url": "https://www.posta.com.tr/galeri/kucuk-prens-sozleri-kucuk-prens-kitabindan-en-can-alici-alintilar-2618235"
+   }
+  ]
+ },
+ {
   "date": "2026-12-14",
   "text": "Sevmek, bir insanı sevmekle başlar her şey.",
   "book": "Alemdağ'da Var Bir Yılan",
