@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-18",
+  "text": "Herkes bilsin, çok mutlu bir hayat yaşadım.",
+  "book": "Masumiyet Müzesi",
+  "author": "Orhan Pamuk",
+  "translator": "",
+  "publisher": "Yapı Kredi Yayınları",
+  "language": "turkce",
+  "note": "Romanın son cümlesi; geriye dönüp bakınca mutluluğu fark etmenin en sade hâli.",
+  "sources": [
+   {
+    "name": "Euronews Türkçe",
+    "url": "https://tr.euronews.com/culture/2026/03/17/yazar-orhan-pamuk-ile-masumiyet-muzesinde-esyalarin-sirrina-inaniyorum"
+   },
+   {
+    "name": "1000Kitap",
+    "url": "https://1000kitap.com/kitap/masumiyet-muzesi--117486"
+   }
+  ]
+ },
+ {
   "date": "2026-12-17",
   "text": "Bir şeyi gerçekten istediğin zaman, arzunu gerçekleştirmeni sağlamak için bütün evren işbirliği yapar.",
   "book": "Simyacı",
