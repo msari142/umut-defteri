@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15",
- "period": "14 – 20 Aralık 2026",
- "method": "Kitapyurdu, BKM Kitap, Gazete Oksijen ve D&R çok satanlar listelerinin en az ikisinde yer alan kitaplar.",
+ "updated": "2026-12-21",
+ "period": "21 – 27 Aralık 2026",
+ "method": "Kitapyurdu son 7 gün, Gazete Oksijen haftalık ve D&R çok satanlar listelerinin en az ikisinde yer alan kitaplar; BKM Kitap listesi bu hafta okunamadı.",
  "books": [
   {
    "rank": 1,
@@ -18,10 +18,6 @@
      "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
-     "name": "BKM Kitap – Son 7 gün",
-     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
-    },
-    {
      "name": "Gazete Oksijen – Haftalık liste",
      "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
     },
@@ -33,34 +29,6 @@
   },
   {
    "rank": 2,
-   "title": "Algernon'a Çiçekler",
-   "author": "Daniel Keyes",
-   "translator": "Handan Ünlü Haktanır",
-   "publisher": "Koridor Yayıncılık",
-   "language": "ceviri",
-   "genre": "Roman",
-   "description": "Deneysel bir ameliyatla zekâsı hızla artan Charlie Gordon'un günlüklerinden oluşan klasik. Zekâ, yalnızlık ve insan olmanın anlamı üzerine dokunaklı bir hikâye; yıllardır listelerden inmiyor.",
-   "sources": [
-    {
-     "name": "Kitapyurdu – Haftalık çok satanlar",
-     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
-    },
-    {
-     "name": "BKM Kitap – Son 7 gün",
-     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
-    },
-    {
-     "name": "Gazete Oksijen – Haftalık liste",
-     "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
-    },
-    {
-     "name": "D&R – Çok satanlar",
-     "url": "https://www.dr.com.tr/coksatanlar/kitap"
-    }
-   ]
-  },
-  {
-   "rank": 3,
    "title": "Kervankıran",
    "author": "Zülfü Livaneli",
    "translator": "",
@@ -84,7 +52,55 @@
    ]
   },
   {
+   "rank": 3,
+   "title": "Algernon'a Çiçekler",
+   "author": "Daniel Keyes",
+   "translator": "Handan Ünlü Haktanır",
+   "publisher": "Koridor Yayıncılık",
+   "language": "ceviri",
+   "genre": "Roman",
+   "description": "Deneysel bir ameliyatla zekâsı hızla artan Charlie Gordon'un günlüklerinden oluşan klasik. Zekâ, yalnızlık ve insan olmanın anlamı üzerine dokunaklı bir hikâye; yıllardır listelerden inmiyor.",
+   "sources": [
+    {
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "Gazete Oksijen – Haftalık liste",
+     "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
+    }
+   ]
+  },
+  {
    "rank": 4,
+   "title": "Taş Kâğıt Makas",
+   "author": "Alice Feeney",
+   "translator": "Zehra Uzun",
+   "publisher": "Yabancı Yayınları",
+   "language": "ceviri",
+   "genre": "Gerilim",
+   "description": "Evliliği sarsılan bir çiftin ıssız bir yerde geçirdiği yıl dönümü hafta sonunu anlatan, sırlar ve ters köşelerle ilerleyen bir gerilim romanı.",
+   "sources": [
+    {
+     "name": "Kitapyurdu – Haftalık çok satanlar",
+     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
+    },
+    {
+     "name": "Gazete Oksijen – Haftalık liste",
+     "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
+    },
+    {
+     "name": "D&R – Çok satanlar",
+     "url": "https://www.dr.com.tr/coksatanlar/kitap"
+    }
+   ]
+  },
+  {
+   "rank": 5,
    "title": "Roma'nın Beş Günü",
    "author": "Ahmet Ümit",
    "translator": "",
@@ -108,46 +124,22 @@
    ]
   },
   {
-   "rank": 5,
-   "title": "Taş Kâğıt Makas",
-   "author": "Alice Feeney",
-   "translator": "Zehra Uzun",
-   "publisher": "Yabancı Yayınları",
-   "language": "ceviri",
-   "genre": "Gerilim",
-   "description": "Evliliği sarsılan bir çiftin ıssız bir yerde geçirdiği yıl dönümü hafta sonunu anlatan, sırlar ve ters köşelerle ilerleyen bir gerilim romanı.",
+   "rank": 6,
+   "title": "Başka Türlü Büyüseydim",
+   "author": "Saniye Bencik Kangal",
+   "translator": "",
+   "publisher": "Doğan Kitap",
+   "language": "turkce",
+   "genre": "Roman",
+   "description": "Aynı çocuğun, Deniz'in, üç farklı aile ikliminde büyüseydi nasıl birine dönüşeceğini anlatan; çocukluğun bugünkü sesimize etkisini düşündüren bir roman.",
    "sources": [
     {
      "name": "Kitapyurdu – Haftalık çok satanlar",
      "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
-    },
-    {
-     "name": "BKM Kitap – Son 7 gün",
-     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
     },
     {
      "name": "Gazete Oksijen – Haftalık liste",
      "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
-    },
-    {
-     "name": "D&R – Çok satanlar",
-     "url": "https://www.dr.com.tr/coksatanlar/kitap"
-    }
-   ]
-  },
-  {
-   "rank": 6,
-   "title": "Saç Örgüsü",
-   "author": "Laetitia Colombani",
-   "translator": "Gülşah Ercenk",
-   "publisher": "Yan Pasaj",
-   "language": "ceviri",
-   "genre": "Roman",
-   "description": "Üç ayrı kıtada yaşayan ve birbirinden habersiz üç kadının, kaderlerine boyun eğmeyi reddederken görünmez bir bağla birbirine örülen hikâyesi.",
-   "sources": [
-    {
-     "name": "Kitapyurdu – Haftalık çok satanlar",
-     "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
      "name": "D&R – Çok satanlar",
@@ -170,8 +162,8 @@
      "url": "https://www.kitapyurdu.com/cok-satan-kitaplar/haftalik/1.html"
     },
     {
-     "name": "BKM Kitap – Son 7 gün",
-     "url": "https://www.bkmkitap.com/cok-satan-kitaplar"
+     "name": "Gazete Oksijen – Haftalık liste",
+     "url": "https://gazeteoksijen.com/o2/cok-satan-kitaplar-2026-261999"
     },
     {
      "name": "D&R – Çok satanlar",
@@ -181,13 +173,13 @@
   },
   {
    "rank": 8,
-   "title": "Başka Türlü Büyüseydim",
-   "author": "Saniye Bencik Kangal",
-   "translator": "",
-   "publisher": "Doğan Kitap",
-   "language": "turkce",
+   "title": "Saç Örgüsü",
+   "author": "Laetitia Colombani",
+   "translator": "Gülşah Ercenk",
+   "publisher": "Yan Pasaj",
+   "language": "ceviri",
    "genre": "Roman",
-   "description": "Aynı çocuğun, Deniz'in, üç farklı aile ikliminde büyüseydi nasıl birine dönüşeceğini anlatan; çocukluğun bugünkü sesimize etkisini düşündüren bir roman.",
+   "description": "Üç ayrı kıtada yaşayan ve birbirinden habersiz üç kadının, kaderlerine boyun eğmeyi reddederken görünmez bir bağla birbirine örülen hikâyesi.",
    "sources": [
     {
      "name": "Kitapyurdu – Haftalık çok satanlar",
@@ -221,13 +213,13 @@
   },
   {
    "rank": 10,
-   "title": "Dicle'nin Sandalı",
-   "author": "Nazan Bekiroğlu",
-   "translator": "",
-   "publisher": "Timaş Yayınları",
-   "language": "turkce",
+   "title": "Gece Yarısı Kütüphanesi",
+   "author": "Matt Haig",
+   "translator": "Kıvanç Güney",
+   "publisher": "Domingo Yayınevi",
+   "language": "ceviri",
    "genre": "Roman",
-   "description": "Onuncu yüzyıl Bağdat'ında, Beytü'l Hikme'nin asi öğrencisi Süryani çevirmen Yuhanna'nın peşinden dil, inanç ve aşk üzerine uzun bir yolculuk.",
+   "description": "Hayatından umudunu kesen Nora, her rafında başka bir seçimle yaşanmış bir hayatının durduğu tuhaf bir kütüphaneye düşer. Pişmanlıklar ve ikinci şanslar üzerine sıcak bir roman.",
    "sources": [
     {
      "name": "Kitapyurdu – Haftalık çok satanlar",
